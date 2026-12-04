@@ -68,6 +68,66 @@
                     android:choiceMode="singleChoice"
                     android:longClickable="true" />
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:textSize="11sp"
+                    android:text="@string/action_theme_label" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/theme_latte_button"
+                        style="?android:attr/buttonBarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_weight="1"
+                        android:textAllCaps="false"
+                        android:textSize="11sp"
+                        android:text="@string/theme_latte" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/theme_frappe_button"
+                        style="?android:attr/buttonBarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_weight="1"
+                        android:textAllCaps="false"
+                        android:textSize="11sp"
+                        android:text="@string/theme_frappe" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/theme_macchiato_button"
+                        style="?android:attr/buttonBarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_weight="1"
+                        android:textAllCaps="false"
+                        android:textSize="11sp"
+                        android:text="@string/theme_macchiato" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/theme_mocha_button"
+                        style="?android:attr/buttonBarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_weight="1"
+                        android:textAllCaps="false"
+                        android:textSize="11sp"
+                        android:text="@string/theme_mocha" />
+                </LinearLayout>
+
                 <LinearLayout
                     style="?android:attr/buttonBarStyle"
                     android:layout_width="match_parent"
