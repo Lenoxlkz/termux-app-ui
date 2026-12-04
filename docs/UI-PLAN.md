@@ -19,3 +19,5 @@ Alcance: **solo interfaz**. No se toca `terminal-emulator`, PTY, sesiones ni nin
 ## Como probar
 Cada push/PR genera artifacts `termux-app_v<version>+<sha>-apt-android-7-github-debug_<abi>`.
 Para la mayoria de moviles: variante `apt-android-7`, ABI `arm64-v8a` (o `universal`).
+
+Estado: baseline en curso (disparo de CI tras habilitar Actions).
