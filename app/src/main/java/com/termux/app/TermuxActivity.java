@@ -250,6 +250,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         setNewSessionButtonView();
 
         setToggleKeyboardView();
+        setThemeButtonsView();
 
         registerForContextMenu(mTerminalView);
 
@@ -579,6 +580,23 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                 R.string.action_new_session_failsafe, text -> mTermuxTerminalSessionActivityClient.addNewSession(true, text),
                 -1, null, null);
             return true;
+        });
+    }
+
+    private void setThemeButtonsView() {
+        setThemeButton(R.id.theme_latte_button, "latte", R.string.theme_latte);
+        setThemeButton(R.id.theme_frappe_button, "frappe", R.string.theme_frappe);
+        setThemeButton(R.id.theme_macchiato_button, "macchiato", R.string.theme_macchiato);
+        setThemeButton(R.id.theme_mocha_button, "mocha", R.string.theme_mocha);
+    }
+
+    private void setThemeButton(int viewId, String flavor, int labelRes) {
+        View button = findViewById(viewId);
+        if (button == null) return;
+        button.setOnClickListener(v -> {
+            getSharedPreferences("termux_ui", Context.MODE_PRIVATE).edit().putString("terminal_palette", flavor).apply();
+            updateTermuxActivityStyling(this, false);
+            showToast(getString(R.string.msg_theme_applied, getString(labelRes)), false);
         });
     }
 
