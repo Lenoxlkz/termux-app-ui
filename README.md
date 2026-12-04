@@ -1,3 +1,15 @@
+> **FORK NO OFICIAL / UNOFFICIAL FORK.** [Lenoxlkz/termux-app-ui](https://github.com/Lenoxlkz/termux-app-ui) es un fork **no oficial** de
+> [termux/termux-app](https://github.com/termux/termux-app) con cambios **solo de interfaz (UI)**. No esta afiliado ni respaldado por el
+> proyecto Termux. La logica del terminal (`terminal-emulator`, PTY, sesiones) se mantiene intacta.
+>
+> - Builds: **unicamente GitHub Actions**, con los workflows del repo original.
+> - Los APK llevan **firma distinta**: no se instalan sobre el Termux oficial (hay que desinstalar, lo que borra `$HOME`)
+>   y los add-ons oficiales (Termux:API, Termux:Styling, etc.) no funcionaran con ellos. Haz backup antes de probar.
+> - Licencia GPLv3: ver [`LICENSE.md`](./LICENSE.md). Se conservan todos los avisos de copyright originales.
+> - Bugs de esta UI: [Issues de este fork](https://github.com/Lenoxlkz/termux-app-ui/issues). No reportes estos builds al proyecto oficial.
+
+***
+
 # Termux application
 
 [![Build status](https://github.com/termux/termux-app/workflows/Build/badge.svg)](https://github.com/termux/termux-app/actions)
