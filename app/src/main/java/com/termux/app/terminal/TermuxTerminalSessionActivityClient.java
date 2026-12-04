@@ -502,8 +502,9 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
                     props.load(in);
                 }
             } else {
-                // Fork UI: paleta por defecto del fork si el usuario no tiene colors.properties.
-                try (InputStream in = mActivity.getAssets().open("colors.properties")) {
+                // Fork UI: paleta elegida en el drawer (Catppuccin); Mocha por defecto.
+                String flavor = mActivity.getSharedPreferences("termux_ui", Context.MODE_PRIVATE).getString("terminal_palette", "mocha");
+                try (InputStream in = mActivity.getAssets().open("palettes/catppuccin-" + flavor + ".properties")) {
                     props.load(in);
                 }
             }
