@@ -501,6 +501,11 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
                 try (InputStream in = new FileInputStream(colorsFile)) {
                     props.load(in);
                 }
+            } else {
+                // Fork UI: paleta por defecto del fork si el usuario no tiene colors.properties.
+                try (InputStream in = mActivity.getAssets().open("colors.properties")) {
+                    props.load(in);
+                }
             }
 
             TerminalColors.COLOR_SCHEME.updateWith(props);
