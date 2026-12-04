@@ -501,6 +501,11 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
                 try (InputStream in = new FileInputStream(colorsFile)) {
                     props.load(in);
                 }
+            } else {
+                // Fork UI: paleta por defecto del fork si el usuario no tiene colors.properties.
+                try (InputStream in = mActivity.getAssets().open("colors.properties")) {
+                    props.load(in);
+                }
             }
 
             TerminalColors.COLOR_SCHEME.updateWith(props);
@@ -510,7 +515,7 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
             }
             updateBackgroundColor();
 
-            final Typeface newTypeface = (fontFile.exists() && fontFile.length() > 0) ? Typeface.createFromFile(fontFile) : Typeface.MONOSPACE;
+            final Typeface newTypeface = (fontFile.exists() && fontFile.length() > 0) ? Typeface.createFromFile(fontFile) : Typeface.createFromAsset(mActivity.getAssets(), "fonts/JetBrainsMono-Regular.ttf");
             mActivity.getTerminalView().setTypeface(newTypeface);
         } catch (Exception e) {
             Logger.logStackTraceWithMessage(LOG_TAG, "Error in checkForFontAndColors()", e);
