@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fork UI: selector de tema Catppuccin en el drawer de sesiones -->
+    <string name="action_theme_label">Theme</string>
+    <string name="theme_latte">Latte</string>
+    <string name="theme_frappe">Frappé</string>
+    <string name="theme_macchiato">Macchiato</string>
+    <string name="theme_mocha">Mocha</string>
+    <string name="msg_theme_applied">Theme: %1$s</string>
+</resources>
